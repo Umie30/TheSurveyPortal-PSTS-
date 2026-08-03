@@ -1,0 +1,2171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Survey Portal" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#1a4d2e" />
+  <link rel="icon" type="image/png" sizes="192x192" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%231a4d2e' rx='20'/%3E%3Ctext x='50' y='68' font-size='55' text-anchor='middle' fill='%23c9a84c' font-family='Arial'%3E📍%3C/text%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%231a4d2e' rx='20'/%3E%3Ctext x='50' y='68' font-size='55' text-anchor='middle' fill='%23c9a84c' font-family='Arial'%3E📍%3C/text%3E%3C/svg%3E" />
+  <title>Survey Portal · Land Survey Lot Search</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz@14..32&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    /* ─── ALL YOUR EXISTING STYLES REMAIN THE SAME ─── */
+    :root {
+      --primary: #1a4d2e;
+      --primary-light: #2a6b42;
+      --primary-dark: #0f331f;
+      --primary-gradient: linear-gradient(135deg, #1a4d2e 0%, #0f331f 100%);
+      --secondary: #6b4c3a;
+      --accent: #c9a84c;
+      --accent-gradient: linear-gradient(135deg, #c9a84c 0%, #b8973a 100%);
+      --sage: #e8f0e6;
+      --cream: #f9f7f4;
+      --white: #ffffff;
+      --text: #1a1a2e;
+      --text-light: #4a4a6a;
+      --text-muted: #8a8aaa;
+      --border: #e2ddd6;
+      --shadow: 0 4px 24px rgba(26, 77, 46, 0.08);
+      --shadow-lg: 0 12px 48px rgba(26, 77, 46, 0.15);
+      --radius: 16px;
+      --radius-sm: 10px;
+      --radius-xs: 6px;
+      --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      --font: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-heading: 'Playfair Display', serif;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font);
+      background: var(--cream);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 16px;
+      -webkit-tap-highlight-color: transparent;
+      background-image: radial-gradient(ellipse at 10% 20%, rgba(201, 168, 76, 0.03) 0%, transparent 50%),
+                        radial-gradient(ellipse at 90% 80%, rgba(26, 77, 46, 0.03) 0%, transparent 50%);
+    }
+    .container { max-width: 1440px; margin: 0 auto; }
+    #loginScreen {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: var(--primary-gradient);
+      padding: 20px;
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      z-index: 9999;
+    }
+    #loginScreen.hidden { display: none; }
+    .login-box {
+      background: var(--white);
+      padding: 48px 40px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-lg);
+      max-width: 420px;
+      width: 100%;
+      animation: fadeInUp 0.5s ease;
+    }
+    .login-box .logo-icon {
+      font-size: 3rem;
+      text-align: center;
+      display: block;
+      margin-bottom: 8px;
+    }
+    .login-box h1 {
+      font-family: var(--font-heading);
+      font-size: 1.8rem;
+      color: var(--primary);
+      text-align: center;
+      margin-bottom: 4px;
+    }
+    .login-box .subtitle {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-bottom: 28px;
+    }
+    .login-box .form-group {
+      margin-bottom: 16px;
+    }
+    .login-box .form-group label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-light);
+      margin-bottom: 4px;
+    }
+    .login-box .form-group input {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 1rem;
+      font-family: var(--font);
+      transition: var(--transition);
+    }
+    .login-box .form-group input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(201, 168, 76, 0.15);
+    }
+    .login-btn {
+      width: 100%;
+      padding: 14px;
+      background: var(--accent-gradient);
+      color: var(--white);
+      border: none;
+      border-radius: var(--radius-sm);
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      font-family: var(--font);
+      margin-top: 8px;
+      box-shadow: 0 4px 16px rgba(201, 168, 76, 0.3);
+    }
+    .login-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(201, 168, 76, 0.4);
+    }
+    .login-btn:active { transform: scale(0.96); }
+    .login-error {
+      color: #c62828;
+      font-size: 0.85rem;
+      text-align: center;
+      margin-top: 12px;
+      display: none;
+    }
+    .login-error.show { display: block; }
+    .login-footer {
+      text-align: center;
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      margin-top: 20px;
+    }
+    .login-loading {
+      text-align: center;
+      margin-top: 12px;
+      font-size: 0.8rem;
+      color: var(--primary);
+      display: none;
+    }
+    .login-loading.show { display: block; }
+    .login-loading .spinner {
+      display: inline-block;
+      width: 16px;
+      height: 16px;
+      border: 2px solid var(--border);
+      border-top: 2px solid var(--accent);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      margin-right: 8px;
+      vertical-align: middle;
+    }
+    #mainApp { display: none; }
+    #mainApp.active { display: block; }
+    .header {
+      background: var(--white);
+      padding: 10px 22px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      border-left: 4px solid var(--accent);
+      flex-wrap: wrap;
+      gap: 8px;
+      transition: var(--transition);
+    }
+    .header:hover { box-shadow: var(--shadow-lg); }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .logo-icon {
+      width: 38px;
+      height: 38px;
+      background: var(--primary-gradient);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      color: var(--white);
+      box-shadow: 0 4px 12px rgba(26, 77, 46, 0.3);
+    }
+    .logo-text {
+      font-family: var(--font-heading);
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: -0.5px;
+    }
+    .logo-text span { color: var(--accent); font-weight: 600; }
+    .logo-sub {
+      font-size: 0.5rem;
+      color: var(--text-muted);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      display: block;
+      margin-top: -2px;
+    }
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .header-badge {
+      background: var(--accent-gradient);
+      color: var(--white);
+      font-size: 0.45rem;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 20px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      box-shadow: 0 2px 8px rgba(201, 168, 76, 0.3);
+    }
+    .header-badge i { font-size: 0.3rem; margin-right: 3px; }
+    .user-badge {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--sage);
+      padding: 4px 12px 4px 6px;
+      border-radius: 40px;
+      font-size: 0.75rem;
+      color: var(--primary);
+      font-weight: 500;
+      transition: var(--transition);
+      cursor: default;
+    }
+    .user-avatar {
+      width: 26px;
+      height: 26px;
+      background: var(--accent-gradient);
+      color: var(--white);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.6rem;
+      font-weight: 700;
+      box-shadow: 0 2px 8px rgba(201, 168, 76, 0.3);
+    }
+    .status-dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      background: #2e7d32;
+      border-radius: 50%;
+      animation: pulse-dot 2s infinite;
+      border: 2px solid rgba(46, 125, 50, 0.2);
+    }
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.8); }
+    }
+    .logout-btn {
+      background: none;
+      border: 1px solid var(--border);
+      padding: 3px 12px;
+      border-radius: 20px;
+      font-size: 0.6rem;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: var(--transition);
+      font-family: var(--font);
+    }
+    .logout-btn:hover {
+      background: #fee2e2;
+      border-color: #c62828;
+      color: #c62828;
+    }
+    .hero-section {
+      background: var(--primary-gradient);
+      border-radius: var(--radius);
+      padding: 28px 36px 26px;
+      margin-bottom: 16px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 8px 32px rgba(26, 77, 46, 0.2);
+    }
+    .hero-section::after {
+      content: '📍';
+      position: absolute;
+      bottom: -10px;
+      right: 20px;
+      font-size: 100px;
+      opacity: 0.04;
+      pointer-events: none;
+    }
+    .hero-content { position: relative; z-index: 1; }
+    .hero-title {
+      font-family: var(--font-heading);
+      color: var(--white);
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin-bottom: 2px;
+      letter-spacing: -0.3px;
+    }
+    .hero-title span { color: var(--accent); position: relative; }
+    .hero-title span::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--accent);
+      border-radius: 2px;
+      opacity: 0.4;
+    }
+    .hero-sub {
+      color: rgba(255, 255, 255, 0.7);
+      font-size: 0.9rem;
+      margin-bottom: 16px;
+      font-weight: 300;
+    }
+    .search-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .search-row input {
+      flex: 1;
+      padding: 12px 22px;
+      border: none;
+      border-radius: 50px;
+      font-size: 0.95rem;
+      font-family: var(--font);
+      background: rgba(255, 255, 255, 0.96);
+      min-width: 180px;
+      transition: var(--transition);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.10);
+    }
+    .search-row input:focus {
+      outline: none;
+      background: var(--white);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.16), 0 0 0 4px rgba(201, 168, 76, 0.2);
+      transform: translateY(-1px);
+    }
+    .search-row input::placeholder {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+    .btn-search {
+      padding: 12px 32px;
+      background: var(--accent-gradient);
+      color: var(--white);
+      border: none;
+      border-radius: 50px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+      font-family: var(--font);
+      box-shadow: 0 4px 16px rgba(201, 168, 76, 0.3);
+    }
+    .btn-search:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 8px 28px rgba(201, 168, 76, 0.4);
+    }
+    .btn-search:active { transform: scale(0.96); }
+    .btn-search i { font-size: 0.95rem; }
+    .filter-section {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 10px 16px 8px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+      border-top: 2px solid var(--accent);
+      transition: var(--transition);
+    }
+    .filter-section:hover { box-shadow: var(--shadow-lg); }
+    .filter-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-bottom: 4px;
+    }
+    .filter-label {
+      font-size: 0.55rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .filter-label i { color: var(--accent); font-size: 0.7rem; }
+    .filter-count-badge {
+      font-size: 0.55rem;
+      color: var(--text-light);
+      background: var(--sage);
+      padding: 2px 10px;
+      border-radius: 20px;
+      font-weight: 600;
+    }
+    .filter-count-badge strong { color: var(--primary); }
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: 4px 8px;
+    }
+    .filter-group {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      flex: 1 1 100px;
+      min-width: 80px;
+    }
+    .filter-group label {
+      font-size: 0.5rem;
+      font-weight: 600;
+      color: var(--text-light);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      display: flex;
+      align-items: center;
+      gap: 3px;
+    }
+    .filter-group label i { font-size: 0.55rem; color: var(--accent); }
+    .filter-group select {
+      padding: 3px 18px 3px 6px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-xs);
+      background: var(--white);
+      font-size: 0.65rem;
+      font-family: var(--font);
+      color: var(--text);
+      cursor: pointer;
+      transition: var(--transition);
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%238a8aaa' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 6px center;
+      min-height: 24px;
+      font-size: 0.65rem;
+    }
+    .filter-group select:hover { border-color: var(--accent); }
+    .filter-group select:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(201, 168, 76, 0.12);
+    }
+    .filter-actions {
+      display: flex;
+      align-items: flex-end;
+      gap: 4px;
+      padding-bottom: 1px;
+      flex: 0 0 auto;
+    }
+    .btn-filter-apply {
+      padding: 3px 10px;
+      background: var(--primary);
+      color: var(--white);
+      border: none;
+      border-radius: var(--radius-xs);
+      font-size: 0.55rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      font-family: var(--font);
+      height: 24px;
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      white-space: nowrap;
+      box-shadow: 0 2px 8px rgba(26, 77, 46, 0.15);
+    }
+    .btn-filter-apply:hover {
+      background: var(--primary-light);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(26, 77, 46, 0.25);
+    }
+    .btn-filter-apply:active { transform: scale(0.96); }
+    .btn-filter-apply i { font-size: 0.5rem; }
+    .btn-filter-reset {
+      padding: 3px 8px;
+      background: transparent;
+      color: var(--text-light);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-xs);
+      font-size: 0.55rem;
+      cursor: pointer;
+      transition: var(--transition);
+      font-family: var(--font);
+      height: 24px;
+      display: flex;
+      align-items: center;
+      gap: 3px;
+    }
+    .btn-filter-reset:hover {
+      background: var(--cream);
+      border-color: var(--text-muted);
+    }
+    .btn-filter-reset i { font-size: 0.5rem; }
+    .sort-section {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      padding: 4px 0 2px;
+      border-top: 1px solid var(--border);
+      margin-top: 4px;
+    }
+    .sort-section label {
+      font-size: 0.55rem;
+      font-weight: 600;
+      color: var(--text-light);
+      display: flex;
+      align-items: center;
+      gap: 3px;
+    }
+    .sort-section select {
+      padding: 2px 18px 2px 6px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-xs);
+      background: var(--white);
+      font-size: 0.65rem;
+      font-family: var(--font);
+      color: var(--text);
+      cursor: pointer;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%238a8aaa' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 6px center;
+      min-width: 100px;
+      height: 22px;
+      transition: var(--transition);
+    }
+    .sort-section select:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(201, 168, 76, 0.12);
+    }
+    .sort-indicator {
+      font-size: 0.5rem;
+      color: var(--text-muted);
+      margin-left: auto;
+      padding: 1px 6px;
+      background: var(--sage);
+      border-radius: 20px;
+    }
+    .results-section {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 16px 20px 12px;
+      box-shadow: var(--shadow);
+      min-height: 180px;
+      transition: var(--transition);
+      border: 1px solid rgba(226, 221, 214, 0.3);
+    }
+    .results-section:hover { box-shadow: var(--shadow-lg); }
+    .results-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 4px 12px;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--sage);
+    }
+    .results-count {
+      font-size: 0.8rem;
+      color: var(--text-light);
+    }
+    .results-count strong { color: var(--primary); font-weight: 700; }
+    .results-timestamp {
+      font-size: 0.65rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .results-timestamp .dot {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #2e7d32;
+      animation: pulse-dot 2s infinite;
+    }
+    .result-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 14px;
+      border-bottom: 1px solid #f0ede8;
+      transition: var(--transition);
+      cursor: pointer;
+      gap: 8px;
+      flex-wrap: wrap;
+      border-radius: var(--radius-sm);
+    }
+    .result-item:hover {
+      background: var(--sage);
+      border-bottom-color: transparent;
+      transform: translateX(3px);
+      box-shadow: var(--shadow);
+    }
+    .result-item:last-child { border-bottom: none; }
+    .result-item-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      flex: 1;
+    }
+    /* ─── LOT NUMBER FONT CHANGE ─── */
+    .lot-number {
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 0.95rem;
+      min-width: 65px;
+      font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      letter-spacing: -0.02em;
+      background: rgba(201, 168, 76, 0.08);
+      padding: 1px 10px 1px 8px;
+      border-radius: 40px;
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid rgba(201, 168, 76, 0.12);
+    }
+    /* ─── END LOT NUMBER FONT CHANGE ─── */
+    .job-description {
+      font-weight: 500;
+      color: var(--text);
+      font-size: 0.82rem;
+    }
+    .file-siri {
+      font-size: 0.6rem;
+      color: var(--text-muted);
+      background: var(--cream);
+      padding: 1px 8px;
+      border-radius: 10px;
+    }
+    .result-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 0.65rem;
+      color: var(--text-light);
+    }
+    .result-meta span {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+    }
+    .result-meta i { font-size: 0.55rem; color: var(--text-muted); }
+    .result-item-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .freshness {
+      font-size: 0.6rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 3px;
+    }
+    .freshness-dot {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      border: 1px solid rgba(0,0,0,0.05);
+    }
+    .freshness-dot.green { background: #2e7d32; }
+    .freshness-dot.yellow { background: #f57c00; }
+    .freshness-dot.red { background: #c62828; }
+    .action-link {
+      color: var(--primary);
+      text-decoration: none;
+      font-size: 0.65rem;
+      font-weight: 600;
+      padding: 3px 12px;
+      border: 1.5px solid var(--primary);
+      border-radius: 20px;
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: transparent;
+      cursor: pointer;
+      font-family: var(--font);
+    }
+    .action-link:hover {
+      background: var(--primary);
+      color: var(--white);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(26, 77, 46, 0.25);
+    }
+    .action-link i { font-size: 0.55rem; }
+    .status-badge {
+      padding: 2px 10px;
+      border-radius: 40px;
+      font-size: 0.55rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: var(--transition);
+    }
+    .status-badge .status-dot-sm {
+      display: inline-block;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+    }
+    .status-active { background: #e8f5e9; color: #1b5e20; }
+    .status-active .status-dot-sm { background: #2e7d32; }
+    .status-completed { background: #e3f2fd; color: #0d47a1; }
+    .status-completed .status-dot-sm { background: #1565c0; }
+    .status-pending { background: #fff8e1; color: #e65100; }
+    .status-pending .status-dot-sm { background: #f57c00; }
+    .status-hold { background: #ffebee; color: #b71c1c; }
+    .status-hold .status-dot-sm { background: #c62828; }
+    .status-review { background: #f3e5f5; color: #4a148c; }
+    .status-review .status-dot-sm { background: #7b1fa2; }
+    .detail-overlay {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(4px);
+      z-index: 999;
+      display: none;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+    .detail-overlay.active { display: flex; }
+    .detail-modal {
+      background: var(--white);
+      border-radius: var(--radius);
+      max-width: 680px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 24px 28px 20px;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+    }
+    .detail-close {
+      position: absolute;
+      top: 14px; right: 18px;
+      background: none;
+      border: none;
+      font-size: 1.3rem;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: var(--transition);
+      padding: 4px 8px;
+      border-radius: 8px;
+    }
+    .detail-close:hover { color: var(--text); background: var(--cream); }
+    .detail-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 16px;
+      padding-bottom: 14px;
+      border-bottom: 2px solid var(--sage);
+      flex-wrap: wrap;
+    }
+    .detail-header-left { flex: 1; }
+    .detail-lot {
+      font-family: var(--font-heading);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .detail-title {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text);
+      margin: 2px 0;
+    }
+    .detail-file-siri {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      background: var(--cream);
+      padding: 2px 12px;
+      border-radius: 12px;
+      display: inline-block;
+    }
+    .detail-status { margin-top: 4px; }
+    .detail-body {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px 20px;
+    }
+    .detail-field {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      padding: 4px 0;
+      border-bottom: 1px solid #f5f3f0;
+    }
+    .detail-field.full-width { grid-column: 1 / -1; }
+    .detail-field .label {
+      font-size: 0.55rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .detail-field .label i { font-size: 0.6rem; color: var(--accent); }
+    .detail-field .value {
+      font-size: 0.85rem;
+      color: var(--text);
+      font-weight: 500;
+      word-break: break-word;
+    }
+    .detail-field .value.remarks {
+      font-style: italic;
+      color: var(--text-light);
+      font-weight: 400;
+      background: var(--cream);
+      padding: 4px 10px;
+      border-radius: var(--radius-xs);
+      border-left: 3px solid var(--accent);
+    }
+    .detail-attachment {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 2px solid var(--sage);
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .detail-attachment .action-link {
+      font-size: 0.8rem;
+      padding: 6px 20px;
+    }
+    .footer {
+      text-align: center;
+      font-size: 0.65rem;
+      color: var(--text-muted);
+      padding: 14px 0 4px;
+      border-top: 1px solid var(--border);
+      margin-top: 16px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .footer .refresh-btn {
+      background: none;
+      border: 1.5px solid var(--border);
+      padding: 3px 14px;
+      border-radius: 20px;
+      font-size: 0.65rem;
+      color: var(--text-light);
+      cursor: pointer;
+      transition: var(--transition);
+      font-family: var(--font);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .footer .refresh-btn:hover {
+      background: var(--sage);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    @media (max-width: 1024px) {
+      .hero-section { padding: 24px 28px; }
+      .hero-title { font-size: 1.6rem; }
+    }
+    @media (max-width: 768px) {
+      body { padding: 10px; }
+      .header { padding: 8px 14px; flex-direction: column; align-items: stretch; }
+      .logo-icon { width: 32px; height: 32px; font-size: 1rem; }
+      .logo-text { font-size: 1rem; }
+      .header-right { justify-content: space-between; }
+      .hero-section { padding: 18px 16px; border-radius: var(--radius-sm); }
+      .hero-title { font-size: 1.3rem; }
+      .hero-sub { font-size: 0.75rem; }
+      .search-row { flex-direction: column; }
+      .search-row input { min-width: unset; font-size: 0.9rem; padding: 10px 16px; }
+      .btn-search { justify-content: center; padding: 10px 20px; font-size: 0.9rem; }
+      .filter-section { padding: 8px 12px 6px; border-radius: var(--radius-sm); }
+      .filter-row { gap: 4px; }
+      .filter-group { flex: 1 1 80px; min-width: 60px; }
+      .filter-group select { min-height: 22px; font-size: 0.6rem; padding: 2px 14px 2px 4px; }
+      .filter-actions { width: 100%; }
+      .btn-filter-apply, .btn-filter-reset { flex: 1; justify-content: center; height: 22px; font-size: 0.5rem; }
+      .results-section { padding: 10px 12px 8px; border-radius: var(--radius-sm); }
+      .results-header { flex-direction: column; align-items: flex-start; }
+      .result-item { flex-direction: column; align-items: stretch; padding: 8px 0; gap: 4px; }
+      .result-item-left { flex-direction: column; align-items: flex-start; gap: 3px; }
+      .result-item-right { flex-wrap: wrap; gap: 5px; margin-top: 3px; }
+      .result-meta { font-size: 0.6rem; gap: 4px; }
+      .sort-section { flex-direction: column; align-items: stretch; }
+      .sort-section select { min-width: unset; height: 22px; }
+      .sort-indicator { margin-left: 0; text-align: center; }
+      .detail-modal { padding: 16px 14px; max-height: 95vh; }
+      .detail-body { grid-template-columns: 1fr; gap: 4px; }
+      .detail-lot { font-size: 1.2rem; }
+      .detail-title { font-size: 0.9rem; }
+      .detail-field .value { font-size: 0.78rem; }
+    }
+    @media (max-width: 480px) {
+      .hero-title { font-size: 1.1rem; }
+      .filter-group { flex: 1 1 100%; }
+      .lot-number { font-size: 0.8rem; min-width: 45px; padding: 1px 8px; }
+      .job-description { font-size: 0.75rem; }
+    }
+    .toast-container {
+      position: fixed;
+      bottom: 20px; right: 20px;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      max-width: 320px;
+      width: 100%;
+    }
+    .toast {
+      background: var(--white);
+      color: var(--text);
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      box-shadow: var(--shadow-lg);
+      font-size: 0.75rem;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transform: translateX(120%);
+      transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+      border-left: 4px solid var(--primary);
+    }
+    .toast.show { transform: translateX(0); }
+    .toast.success { border-left-color: #2e7d32; }
+    .toast.error { border-left-color: #c62828; }
+    .toast.info { border-left-color: var(--primary); }
+    .toast i { font-size: 0.9rem; }
+    .toast.success i { color: #2e7d32; }
+    .toast.error i { color: #c62828; }
+    .toast.info i { color: var(--primary); }
+    .toast .toast-close {
+      margin-left: auto;
+      background: none;
+      border: none;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      cursor: pointer;
+      padding: 0 4px;
+    }
+    .loading-state {
+      text-align: center;
+      padding: 24px 0;
+      color: var(--text-muted);
+      display: none;
+    }
+    .loading-state.show { display: block; }
+    .loading-spinner {
+      display: inline-block;
+      width: 30px;
+      height: 30px;
+      border: 3px solid var(--border);
+      border-top: 3px solid var(--accent);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      margin-bottom: 8px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .loading-state p { font-size: 0.8rem; }
+    .no-results {
+      text-align: center;
+      padding: 24px 0;
+      color: var(--text-muted);
+      display: none;
+    }
+    .no-results.show { display: block; }
+    .no-results .icon { font-size: 32px; display: block; margin-bottom: 8px; opacity: 0.5; }
+    .no-results p { font-size: 0.85rem; }
+    ::-webkit-scrollbar { width: 4px; height: 4px; }
+    ::-webkit-scrollbar-track { background: var(--cream); border-radius: 10px; }
+    ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 10px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--secondary); }
+    #debugPanel {
+      background: #1a1a2e;
+      color: #00ff41;
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      margin-bottom: 16px;
+      font-family: 'Courier New', monospace;
+      font-size: 0.7rem;
+      max-height: 400px;
+      overflow-y: auto;
+      display: none;
+    }
+    #debugPanel.show { display: block; }
+    #debugPanel .debug-title {
+      color: #ffd700;
+      font-weight: bold;
+      margin-bottom: 4px;
+    }
+    #debugPanel .debug-item {
+      padding: 2px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+    #debugPanel .debug-key {
+      color: #4fc3f7;
+    }
+    #debugPanel .debug-value {
+      color: #81c784;
+    }
+    .toggle-debug {
+      background: none;
+      border: 1px solid var(--border);
+      padding: 2px 10px;
+      border-radius: 12px;
+      font-size: 0.55rem;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-family: var(--font);
+      transition: var(--transition);
+    }
+    .toggle-debug:hover {
+      background: var(--sage);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══ TOAST ═══ -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- ═══ LOGIN SCREEN ═══ -->
+<div id="loginScreen">
+  <div class="login-box">
+    <span class="logo-icon">📍</span>
+    <h1>Survey Portal</h1>
+    <p class="subtitle">Enter your name and password to continue</p>
+
+    <div class="form-group">
+      <label for="loginName">👤 Your Name</label>
+      <input type="text" id="loginName" placeholder="e.g. Use Your Real Name" />
+    </div>
+
+    <div class="form-group">
+      <label for="loginPassword">🔑 Password</label>
+      <input type="password" id="loginPassword" placeholder="Enter password" />
+    </div>
+
+    <button class="login-btn" id="loginBtn">🔓 Login</button>
+    <div class="login-error" id="loginError">❌ Incorrect password. Please try again.</div>
+    <div class="login-loading" id="loginLoading">
+      <span class="spinner"></span> Logging in...
+    </div>
+    <div class="login-footer">Contact admin if you need the password</div>
+  </div>
+</div>
+
+<!-- ═══ MAIN APP ═══ -->
+<div id="mainApp">
+<div class="container">
+
+  <!-- ═══ HEADER ═══ -->
+  <header class="header">
+    <div class="logo">
+      <div class="logo-icon">📍</div>
+      <div>
+        <div class="logo-text">Survey<span>Portal</span></div>
+        <span class="logo-sub">Land Survey Management</span>
+      </div>
+    </div>
+    <div class="header-right">
+      <span class="header-badge"><i class="fas fa-circle"></i> Live</span>
+      <div class="user-badge" id="userBadge">
+        <span class="user-avatar" id="userAvatar">UB</span>
+        <span id="userNameDisplay">User</span>
+        <span class="status-dot"></span>
+      </div>
+      <button class="toggle-debug" id="toggleDebug">🐛 Debug</button>
+      <button class="logout-btn" id="logoutBtn">🚪 Logout</button>
+    </div>
+  </header>
+
+  <!-- ═══ DEBUG PANEL ═══ -->
+  <div id="debugPanel">
+    <div class="debug-title">🔍 Data Debug Panel</div>
+    <div id="debugContent">Loading debug info...</div>
+  </div>
+
+  <!-- ═══ HERO / SEARCH ═══ -->
+  <section class="hero-section">
+    <div class="hero-content">
+      <h1 class="hero-title">Find Your <span>Survey Lot</span></h1>
+      <p class="hero-sub">Search by lot number, project name, surveyor, or any other detail</p>
+      <div class="search-row">
+        <input type="text" id="searchInput" placeholder="e.g. LOT-001, Kuching, July..." autofocus />
+        <button class="btn-search" id="searchBtn"><i class="fas fa-search"></i> Search</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ FILTERS ═══ -->
+  <section class="filter-section">
+    <div class="filter-header">
+      <div class="filter-label"><i class="fas fa-sliders-h"></i> Filter</div>
+      <div class="filter-count-badge" id="filterCount">Showing <strong>0</strong> of <strong>0</strong></div>
+    </div>
+
+    <div class="filter-row">
+      <div class="filter-group">
+        <label><i class="far fa-calendar-alt"></i> Year</label>
+        <select id="filterYear"><option value="">All</option></select>
+      </div>
+      <div class="filter-group">
+        <label><i class="far fa-calendar"></i> Month</label>
+        <select id="filterMonth">
+          <option value="">All</option>
+          <option value="January">Jan</option><option value="February">Feb</option>
+          <option value="March">Mar</option><option value="April">Apr</option>
+          <option value="May">May</option><option value="June">Jun</option>
+          <option value="July">Jul</option><option value="August">Aug</option>
+          <option value="September">Sep</option><option value="October">Oct</option>
+          <option value="November">Nov</option><option value="December">Dec</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label><i class="fas fa-map-marker-alt"></i> Division</label>
+        <select id="filterDivision">
+          <option value="">All</option>
+          <option value="Kuching">Kuching</option><option value="Miri">Miri</option>
+          <option value="Sibu">Sibu</option><option value="Bintulu">Bintulu</option>
+          <option value="Sarikei">Sarikei</option><option value="Sri Aman">Sri Aman</option>
+          <option value="Betong">Betong</option><option value="Kapit">Kapit</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label><i class="fas fa-user"></i> Surveyor</label>
+        <select id="filterSurveyor">
+          <option value="">All</option>
+          <option value="Philip">Philip</option><option value="Venissa">Venissa</option>
+          <option value="Janebis">Janebis</option><option value="Joe">Joe</option>
+          <option value="Romi">Romi</option><option value="Florence">Florence</option>
+          <option value="Faiz">Faiz</option><option value="Pinel">Pinel</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label><i class="fas fa-laptop"></i> Drafter</label>
+        <select id="filterDrafter">
+          <option value="">All</option>
+          <option value="Siti">Siti</option><option value="Umie">Umie</option>
+          <option value="Atikah">Atikah</option><option value="Tan">Tan</option>
+          <option value="Dayang">Dayang</option><option value="Aleeya">Aleeya</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label><i class="fas fa-project-diagram"></i> Type</label>
+        <select id="filterType">
+          <option value="">All</option>
+          <option value="Topography">Topography</option>
+          <option value="Subdivision">Subdivision</option>
+          <option value="Install Pegging">Install Pegging</option>
+          <option value="Boundary Verification">Boundary Verification</option>
+        </select>
+      </div>
+      <div class="filter-actions">
+        <button class="btn-filter-apply" id="applyFilters"><i class="fas fa-check"></i> Apply</button>
+        <button class="btn-filter-reset" id="resetFilters"><i class="fas fa-undo"></i></button>
+      </div>
+    </div>
+
+    <!-- Sort -->
+    <div class="sort-section">
+      <label for="sortSelect"><i class="fas fa-sort"></i> Sort:</label>
+      <select id="sortSelect">
+        <option value="date-desc">📅 Latest</option>
+        <option value="date-asc">📅 Oldest</option>
+      </select>
+      <span class="sort-indicator" id="sortIndicator"><i class="fas fa-arrow-down"></i> Latest</span>
+    </div>
+  </section>
+
+  <!-- ═══ RESULTS ═══ -->
+  <section class="results-section" id="resultsSection">
+    <div class="results-header">
+      <span class="results-count" id="resultsCount">📋 Showing <strong>0</strong> of <strong>0</strong></span>
+      <span class="results-timestamp">
+        <span class="dot"></span>
+        Updated: <span id="timestampText">Loading...</span>
+      </span>
+    </div>
+
+    <div class="loading-state" id="loadingState">
+      <div class="loading-spinner"></div>
+      <p>Loading...</p>
+    </div>
+
+    <div class="no-results" id="noResults">
+      <span class="icon">🔍</span>
+      <p>No result found</p>
+    </div>
+
+    <div id="resultsContainer"></div>
+  </section>
+
+  <!-- ═══ FOOTER ═══ -->
+  <footer class="footer">
+    <span>© 2026 SurveyPortal</span>
+    <span>|</span>
+    <span id="dataSourceLabel">Data from: Loading...</span>
+    <button class="refresh-btn" id="refreshBtn"><i class="fas fa-sync-alt"></i> Refresh</button>
+  </footer>
+</div>
+</div>
+
+<!-- ═══ DETAIL VIEW ═══ -->
+<div class="detail-overlay" id="detailOverlay">
+  <div class="detail-modal">
+    <button class="detail-close" id="detailClose"><i class="fas fa-times"></i></button>
+    <div id="detailContent"></div>
+  </div>
+</div>
+
+<script>
+  // ─── CONFIGURATION ──────────────────────────────────────────────
+  const CORRECT_PASSWORD = '204406';
+
+  // ─── YOUR NEW DEDICATED LOGIN LOG SHEET ────────────────────────
+  // This is your new separate sheet for login logs
+  const LOGIN_LOG_SHEET_URL = 'https://api.sheetbest.com/sheets/b2e6369a-e3ec-4e22-8f5a-484d38ae95fb';
+
+  // ─── YOUR MASTER DATA SHEET (EXISTING) ─────────────────────────
+  const MASTER_DATA_URL = 'https://api.sheetbest.com/sheets/677988fc-45b3-41f8-8bd9-bcc99388e0f6';
+
+  // ─── DATA SOURCES FOR MASTER DATA ──────────────────────────────
+  const DATA_SOURCES = [
+    {
+      name: 'Sheet.best (Master)',
+      url: MASTER_DATA_URL,
+      type: 'json'
+    },
+    {
+      name: 'Google Apps Script',
+      url: 'https://script.google.com/macros/s/AKfycbyLWPL8amMO1S6u4RQ60Cp3bLi63ST0eEc6jicpQFKA30g0fu9__-sPR3LTCrjTNQtA8g/exec',
+      type: 'json'
+    },
+    {
+      name: 'CORS Proxy (allorigins)',
+      url: 'https://api.allorigins.win/raw?url=https://docs.google.com/spreadsheets/d/e/2PACX-1vRK5iaJUtEWUBll0T1-OXpiC_aws-01WUZpZDggyPdE4jPEouTLYh9vuRpkCBuEt13DRbf6eEclBCY9/pub?gid=0&single=true&output=csv',
+      type: 'csv'
+    },
+    {
+      name: 'CORS Proxy (corsproxy.io)',
+      url: 'https://corsproxy.io/?https://docs.google.com/spreadsheets/d/e/2PACX-1vRK5iaJUtEWUBll0T1-OXpiC_aws-01WUZpZDggyPdE4jPEouTLYh9vuRpkCBuEt13DRbf6eEclBCY9/pub?gid=0&single=true&output=csv',
+      type: 'csv'
+    },
+    {
+      name: 'CORS Proxy (thingproxy)',
+      url: 'https://thingproxy.freeboard.io/fetch/https://docs.google.com/spreadsheets/d/e/2PACX-1vRK5iaJUtEWUBll0T1-OXpiC_aws-01WUZpZDggyPdE4jPEouTLYh9vuRpkCBuEt13DRbf6eEclBCY9/pub?gid=0&single=true&output=csv',
+      type: 'csv'
+    }
+  ];
+
+  let allData = [];
+  let currentData = [];
+  let currentUserName = '';
+  let refreshInterval = null;
+  let activeSource = '';
+  let rawData = null;
+
+  // ─── DOM REFS ──────────────────────────────────────────────────
+  const loginScreen = document.getElementById('loginScreen');
+  const loginName = document.getElementById('loginName');
+  const loginPassword = document.getElementById('loginPassword');
+  const loginBtn = document.getElementById('loginBtn');
+  const loginError = document.getElementById('loginError');
+  const loginLoading = document.getElementById('loginLoading');
+  const mainApp = document.getElementById('mainApp');
+  const userNameDisplay = document.getElementById('userNameDisplay');
+  const userAvatar = document.getElementById('userAvatar');
+  const logoutBtn = document.getElementById('logoutBtn');
+
+  const searchInput = document.getElementById('searchInput');
+  const searchBtn = document.getElementById('searchBtn');
+  const resultsContainer = document.getElementById('resultsContainer');
+  const resultsCount = document.getElementById('resultsCount');
+  const timestampText = document.getElementById('timestampText');
+  const loadingState = document.getElementById('loadingState');
+  const noResults = document.getElementById('noResults');
+  const filterCount = document.getElementById('filterCount');
+  const sortSelect = document.getElementById('sortSelect');
+  const sortIndicator = document.getElementById('sortIndicator');
+  const toastContainer = document.getElementById('toastContainer');
+  const detailOverlay = document.getElementById('detailOverlay');
+  const detailContent = document.getElementById('detailContent');
+  const detailClose = document.getElementById('detailClose');
+
+  const filterYear = document.getElementById('filterYear');
+  const filterMonth = document.getElementById('filterMonth');
+  const filterDivision = document.getElementById('filterDivision');
+  const filterSurveyor = document.getElementById('filterSurveyor');
+  const filterDrafter = document.getElementById('filterDrafter');
+  const filterType = document.getElementById('filterType');
+  const applyFiltersBtn = document.getElementById('applyFilters');
+  const resetFiltersBtn = document.getElementById('resetFilters');
+  const refreshBtn = document.getElementById('refreshBtn');
+  const dataSourceLabel = document.getElementById('dataSourceLabel');
+  const debugPanel = document.getElementById('debugPanel');
+  const debugContent = document.getElementById('debugContent');
+  const toggleDebug = document.getElementById('toggleDebug');
+
+  let debugVisible = false;
+
+  // ─── TOGGLE DEBUG ──────────────────────────────────────────────
+  toggleDebug.addEventListener('click', () => {
+    debugVisible = !debugVisible;
+    debugPanel.classList.toggle('show', debugVisible);
+    if (debugVisible && allData.length > 0) {
+      updateDebugPanel();
+    }
+  });
+
+  // ─── UPDATE DEBUG PANEL ──────────────────────────────────────
+  function updateDebugPanel() {
+    if (!debugVisible) return;
+    
+    let html = `<div class="debug-item"><span class="debug-key">Total Records:</span> <span class="debug-value">${allData.length}</span></div>`;
+    html += `<div class="debug-item"><span class="debug-key">Data Source:</span> <span class="debug-value">${activeSource || 'Unknown'}</span></div>`;
+    
+    if (allData.length > 0) {
+      const first = allData[0];
+      const columns = Object.keys(first);
+      html += `<div class="debug-item" style="margin-top:4px;"><span class="debug-key">📋 ALL COLUMN NAMES (${columns.length} columns):</span></div>`;
+      html += `<div class="debug-item" style="padding-left:12px;color:#ffd700;font-size:0.65rem;word-wrap:break-word;white-space:pre-wrap;">`;
+      columns.forEach((col, idx) => {
+        html += `<span style="display:inline-block;background:rgba(255,215,0,0.1);padding:0 6px;margin:2px;border-radius:3px;font-family:monospace;">${idx+1}. ${col}</span> `;
+      });
+      html += `</div>`;
+    } else {
+      html += `<div class="debug-item"><span class="debug-value" style="color:#ff6b6b;">No data loaded</span></div>`;
+    }
+    
+    debugContent.innerHTML = html;
+  }
+
+  // ─── LOGIN LOG FUNCTION - USING YOUR NEW DEDICATED SHEET ──────
+  async function logLoginAttempt(name, success) {
+    try {
+      // Get IP address
+      let ipAddress = 'Unknown';
+      try {
+        const ipResponse = await fetch('https://api.ipify.org?format=json');
+        const ipData = await ipResponse.json();
+        ipAddress = ipData.ip || 'Unknown';
+      } catch (ipError) {
+        console.warn('Could not fetch IP:', ipError);
+      }
+
+      const timestamp = new Date().toISOString();
+      const userAgent = navigator.userAgent || 'Unknown';
+
+      // Data for your dedicated Login Log sheet (Columns A-E)
+      const logData = {
+        'Timestamp': timestamp,
+        'Name': name,
+        'IP Address': ipAddress,
+        'User Agent': userAgent,
+        'Success': success ? 'Yes' : 'No'
+      };
+
+      console.log('📝 Sending login log to dedicated sheet:', logData);
+      console.log('📤 Target URL:', LOGIN_LOG_SHEET_URL);
+
+      // ─── METHOD 1: Try with array format (MOST RELIABLE) ───
+      try {
+        console.log('🔄 Method 1: POST with array format to dedicated sheet...');
+        const response = await fetch(LOGIN_LOG_SHEET_URL, {
+          method: 'POST',
+          headers: { 
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify([logData]) // Send as array of objects
+        });
+        
+        const result = await response.json();
+        console.log('📥 Method 1 Response:', result);
+        
+        if (response.ok) {
+          console.log('✅ Login logged successfully to dedicated sheet!');
+          showToast('✅ Login recorded to Login Log sheet!', 'success');
+          return true;
+        } else {
+          console.warn('⚠️ Method 1 failed with status:', response.status, result);
+        }
+      } catch (e) {
+        console.warn('⚠️ Method 1 failed:', e.message);
+      }
+
+      // ─── METHOD 2: Direct POST (single object) ───
+      try {
+        console.log('🔄 Method 2: Direct POST (single object)...');
+        const response = await fetch(LOGIN_LOG_SHEET_URL, {
+          method: 'POST',
+          headers: { 
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify(logData)
+        });
+        
+        const result = await response.json();
+        console.log('📥 Method 2 Response:', result);
+        
+        if (response.ok) {
+          console.log('✅ Login logged via Method 2!');
+          showToast('✅ Login recorded to Login Log sheet!', 'success');
+          return true;
+        }
+      } catch (e) {
+        console.warn('⚠️ Method 2 failed:', e.message);
+      }
+
+      // ─── METHOD 3: No-cors mode ───
+      try {
+        console.log('🔄 Method 3: No-cors mode...');
+        await fetch(LOGIN_LOG_SHEET_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify([logData])
+        });
+        console.log('📤 Login log sent (no-cors mode)');
+        showToast('📤 Login log sent (check sheet)', 'info');
+        return true;
+      } catch (e) {
+        console.warn('⚠️ Method 3 failed:', e.message);
+      }
+
+      // ─── METHOD 4: Store in localStorage as backup ───
+      try {
+        console.log('🔄 Method 4: localStorage backup...');
+        const logs = JSON.parse(localStorage.getItem('loginLogs') || '[]');
+        logs.push({
+          ...logData,
+          storedAt: new Date().toISOString()
+        });
+        localStorage.setItem('loginLogs', JSON.stringify(logs));
+        console.log('✅ Login log stored in localStorage (backup)');
+        showToast('📝 Login saved locally (backup)', 'info');
+        return true;
+      } catch (e) {
+        console.warn('⚠️ Method 4 failed:', e.message);
+      }
+
+      console.warn('⚠️ All login log methods failed');
+      showToast('⚠️ Login log not recorded', 'error');
+      return false;
+      
+    } catch (error) {
+      console.error('❌ Login log failed completely:', error);
+      return false;
+    }
+  }
+
+  // ─── LOGIN ──────────────────────────────────────────────────────
+  async function handleLogin() {
+    const name = loginName.value.trim();
+    const password = loginPassword.value.trim();
+
+    if (!name) {
+      loginError.textContent = '❌ Please enter your name.';
+      loginError.classList.add('show');
+      return;
+    }
+
+    // Show loading state
+    loginLoading.classList.add('show');
+    loginBtn.disabled = true;
+    loginError.classList.remove('show');
+
+    // Check password
+    const isPasswordCorrect = (password === CORRECT_PASSWORD);
+
+    // Log the login attempt (even if password is wrong)
+    await logLoginAttempt(name, isPasswordCorrect);
+
+    if (!isPasswordCorrect) {
+      loginError.textContent = '❌ Incorrect password. Please try again.';
+      loginError.classList.add('show');
+      loginLoading.classList.remove('show');
+      loginBtn.disabled = false;
+      return;
+    }
+
+    // Successful login
+    loginError.classList.remove('show');
+    loginLoading.classList.remove('show');
+    loginBtn.disabled = false;
+    
+    currentUserName = name;
+
+    userNameDisplay.textContent = name;
+    userAvatar.textContent = name.charAt(0).toUpperCase();
+
+    loginScreen.classList.add('hidden');
+    mainApp.classList.add('active');
+
+    fetchDataWithFallback();
+    startAutoRefresh();
+    showToast('👋 Welcome, ' + name + '!', 'success');
+  }
+
+  function handleLogout() {
+    stopAutoRefresh();
+    currentUserName = '';
+    mainApp.classList.remove('active');
+    loginScreen.classList.remove('hidden');
+    loginPassword.value = '';
+    showToast('👋 Logged out successfully', 'info');
+  }
+
+  loginBtn.addEventListener('click', handleLogin);
+  loginPassword.addEventListener('keydown', (e) => { if (e.key === 'Enter') handleLogin(); });
+  loginName.addEventListener('keydown', (e) => { if (e.key === 'Enter') handleLogin(); });
+  logoutBtn.addEventListener('click', handleLogout);
+
+  // ─── AUTO-REFRESH ──────────────────────────────────────────────
+  function startAutoRefresh() {
+    if (refreshInterval) clearInterval(refreshInterval);
+    refreshInterval = setInterval(() => {
+      fetchDataWithFallback();
+    }, 60000);
+  }
+
+  function stopAutoRefresh() {
+    if (refreshInterval) {
+      clearInterval(refreshInterval);
+      refreshInterval = null;
+    }
+  }
+
+  // ─── CSV PARSER ──────────────────────────────────────────────────
+  function parseCSV(text) {
+    const lines = [];
+    let currentLine = [];
+    let currentField = '';
+    let insideQuotes = false;
+
+    for (let i = 0; i < text.length; i++) {
+      const char = text[i];
+      const nextChar = text[i + 1];
+
+      if (insideQuotes) {
+        if (char === '"' && nextChar === '"') {
+          currentField += '"';
+          i++;
+        } else if (char === '"') {
+          insideQuotes = false;
+        } else {
+          currentField += char;
+        }
+      } else {
+        if (char === '"') {
+          insideQuotes = true;
+        } else if (char === ',') {
+          currentLine.push(currentField.trim());
+          currentField = '';
+        } else if (char === '\n' || char === '\r') {
+          if (char === '\r' && nextChar === '\n') {
+            i++;
+          }
+          currentLine.push(currentField.trim());
+          if (currentLine.some(f => f !== '')) {
+            lines.push(currentLine);
+          }
+          currentLine = [];
+          currentField = '';
+        } else {
+          currentField += char;
+        }
+      }
+    }
+
+    if (currentField || currentLine.length > 0) {
+      currentLine.push(currentField.trim());
+      if (currentLine.some(f => f !== '')) {
+        lines.push(currentLine);
+      }
+    }
+
+    return lines;
+  }
+
+  // ─── FETCH DATA WITH FALLBACK ──────────────────────────────────
+  async function fetchDataWithFallback() {
+    loadingState.classList.add('show');
+    noResults.classList.remove('show');
+    resultsContainer.innerHTML = '';
+    dataSourceLabel.textContent = 'Data from: Loading...';
+
+    for (let i = 0; i < DATA_SOURCES.length; i++) {
+      const source = DATA_SOURCES[i];
+      try {
+        showToast(`🔄 Trying ${source.name}...`, 'info');
+        
+        let data = null;
+        
+        if (source.type === 'json') {
+          data = await fetchJSON(source.url);
+        } else if (source.type === 'csv') {
+          data = await fetchCSV(source.url);
+        }
+
+        if (data && data.length > 0) {
+          allData = data.map(item => {
+            const cleanItem = {};
+            for (const [key, value] of Object.entries(item)) {
+              cleanItem[key] = value !== undefined && value !== null ? value.toString().trim() : '';
+            }
+            return cleanItem;
+          });
+          
+          activeSource = source.name;
+          rawData = allData;
+          currentData = sortData(allData, sortSelect.value);
+          renderResults(currentData);
+          filterCount.innerHTML = `Showing <strong>${currentData.length}</strong> of <strong>${allData.length}</strong>`;
+          dataSourceLabel.textContent = `Data from: ${source.name} ✅`;
+          showToast(`✅ Loaded ${allData.length} records from ${source.name}`, 'success');
+          loadingState.classList.remove('show');
+          
+          if (debugVisible) updateDebugPanel();
+          return;
+        }
+      } catch (error) {
+        console.warn(`❌ ${source.name} failed:`, error.message);
+        continue;
+      }
+    }
+
+    allData = [];
+    currentData = [];
+    rawData = null;
+    renderResults([]);
+    filterCount.innerHTML = `Showing <strong>0</strong> of <strong>0</strong>`;
+    dataSourceLabel.textContent = 'Data from: ❌ Failed';
+    showToast('⚠️ All data sources failed. Please check your internet connection.', 'error');
+    loadingState.classList.remove('show');
+    if (debugVisible) updateDebugPanel();
+  }
+
+  // ─── FETCH JSON ──────────────────────────────────────────────────
+  async function fetchJSON(url) {
+    const response = await fetch(url);
+    if (!response.ok) throw new Error(`HTTP Error: ${response.status}`);
+    const data = await response.json();
+    
+    console.log('🔍 Raw JSON data:', data);
+    
+    if (Array.isArray(data)) {
+      return data;
+    }
+    
+    if (data.values && Array.isArray(data.values)) {
+      const rows = data.values;
+      if (rows.length > 0) {
+        const headers = rows[0];
+        const result = rows.slice(1).map(row => {
+          const obj = {};
+          headers.forEach((header, index) => {
+            const cleanHeader = header.toString().trim();
+            obj[cleanHeader] = row[index] || '';
+          });
+          return obj;
+        });
+        return result;
+      }
+    }
+    
+    if (data.feed && data.feed.entry) {
+      return data.feed.entry.map(entry => {
+        const obj = {};
+        for (const [key, value] of Object.entries(entry)) {
+          if (key.startsWith('gsx$')) {
+            const cleanKey = key.replace('gsx$', '').replace(/_/g, ' ');
+            const formattedKey = cleanKey.replace(/\b\w/g, l => l.toUpperCase());
+            obj[formattedKey] = value.$t || '';
+          }
+        }
+        return obj;
+      });
+    }
+    
+    throw new Error('Unexpected JSON format');
+  }
+
+  // ─── FETCH CSV ──────────────────────────────────────────────────
+  async function fetchCSV(url) {
+    const response = await fetch(url);
+    if (!response.ok) throw new Error(`HTTP Error: ${response.status}`);
+    const csvText = await response.text();
+    
+    if (csvText.includes('<html') || csvText.includes('<!DOCTYPE')) {
+      throw new Error('Invalid CSV format');
+    }
+    
+    const parsedData = parseCSV(csvText);
+    
+    if (parsedData && parsedData.length > 0) {
+      const headers = parsedData[0];
+      const rows = parsedData.slice(1);
+      
+      if (rows.length === 0) {
+        return [];
+      }
+      
+      return rows.map(row => {
+        const obj = {};
+        headers.forEach((header, index) => {
+          const cleanHeader = header.toString().trim();
+          obj[cleanHeader] = row[index] ? row[index].trim() : '';
+        });
+        return obj;
+      });
+    }
+    
+    return [];
+  }
+
+  // ─── HELPERS ───────────────────────────────────────────────────
+  function formatDate(dateStr) {
+    if (!dateStr) return 'N/A';
+    const d = new Date(dateStr);
+    if (isNaN(d.getTime())) return dateStr;
+    return d.toLocaleDateString('en-MY', { day: 'numeric', month: 'short', year: 'numeric' });
+  }
+
+  function getLastUpdate(item) {
+    const exactMatches = ['LAST UPDATE', 'LAST_UPDATE', 'Last Updated', 'Last_Updated'];
+    for (const name of exactMatches) {
+      if (item[name] && item[name].trim() !== '') {
+        return item[name];
+      }
+    }
+    
+    for (const [key, value] of Object.entries(item)) {
+      const keyLower = key.toLowerCase();
+      if ((keyLower.includes('update') || keyLower.includes('last')) && value && value.trim() !== '') {
+        if (value.match(/\d{4}[-/]\d{2}[-/]\d{2}/) || value.match(/\d{2}[-/]\d{2}[-/]\d{4}/)) {
+          return value;
+        }
+      }
+    }
+    
+    return '';
+  }
+
+  function getFreshnessClass(dateStr) {
+    if (!dateStr) return 'red';
+    let past = new Date(dateStr);
+    if (isNaN(past.getTime())) {
+      const parts = dateStr.split(/[-/]/);
+      if (parts.length === 3) {
+        const year = parseInt(parts[0]);
+        const month = parseInt(parts[1]) - 1;
+        const day = parseInt(parts[2]);
+        if (!isNaN(year) && !isNaN(month) && !isNaN(day)) {
+          past = new Date(year, month, day);
+        }
+      }
+    }
+    if (isNaN(past.getTime())) return 'red';
+    const diffHours = (new Date() - past) / 3600000;
+    if (diffHours < 24) return 'green';
+    if (diffHours < 168) return 'yellow';
+    return 'red';
+  }
+
+  function getStatusClass(status) {
+    const map = {
+      'Active': 'status-active',
+      'Completed': 'status-completed',
+      'Pending': 'status-pending',
+      'On Hold': 'status-hold',
+      'Review': 'status-review',
+      'COMPLETE': 'status-completed',
+      'DONE': 'status-completed',
+      'IN PROGRESS': 'status-active',
+      'HOLD': 'status-hold'
+    };
+    return map[status] || 'status-pending';
+  }
+
+  // ─── TOAST ─────────────────────────────────────────────────────
+  function showToast(message, type = 'info') {
+    const toast = document.createElement('div');
+    toast.className = `toast ${type}`;
+    const icons = { success: 'fa-check-circle', error: 'fa-exclamation-circle', info: 'fa-info-circle' };
+    toast.innerHTML = `
+            <i class="fas ${icons[type] || icons.info}"></i>
+            <span>${message}</span>
+            <button class="toast-close"><i class="fas fa-times"></i></button>
+        `;
+    toastContainer.appendChild(toast);
+    requestAnimationFrame(() => toast.classList.add('show'));
+    toast.querySelector('.toast-close').addEventListener('click', () => {
+      toast.classList.remove('show');
+      setTimeout(() => toast.remove(), 400);
+    });
+    setTimeout(() => {
+      toast.classList.remove('show');
+      setTimeout(() => toast.remove(), 400);
+    }, 3500);
+  }
+
+  // ─── POPULATE YEAR ────────────────────────────────────────────
+  function populateYearFilter() {
+    for (let y = 2026; y >= 2004; y--) {
+      const opt = document.createElement('option');
+      opt.value = String(y);
+      opt.textContent = String(y);
+      filterYear.appendChild(opt);
+    }
+  }
+
+  // ─── SEARCH & FILTER ──────────────────────────────────────────
+  function performSearch() {
+    const query = searchInput.value.trim().toLowerCase();
+    let results = [...allData];
+
+    if (query) {
+      results = results.filter(item => {
+        for (const key in item) {
+          if (!item[key]) continue;
+          if (String(item[key]).toLowerCase().includes(query)) return true;
+        }
+        return false;
+      });
+    }
+
+    const year = filterYear.value;
+    const month = filterMonth.value;
+    const division = filterDivision.value;
+    const surveyor = filterSurveyor.value;
+    const drafter = filterDrafter.value;
+    const type = filterType.value;
+
+    if (year) results = results.filter(item => {
+      const dateVal = item['Date'] || item['DATE'] || '';
+      if (!dateVal) return false;
+      const d = new Date(dateVal);
+      return !isNaN(d.getTime()) && d.getFullYear() === parseInt(year);
+    });
+    if (month) results = results.filter(item => {
+      const dateVal = item['Date'] || item['DATE'] || '';
+      if (!dateVal) return false;
+      const d = new Date(dateVal);
+      return !isNaN(d.getTime()) && d.toLocaleString('default', { month: 'long' }) === month;
+    });
+    if (division) results = results.filter(item => (item['Division'] || '') === division);
+    if (surveyor) results = results.filter(item => (item['Surveyor'] || '') === surveyor);
+    if (drafter) results = results.filter(item => (item['Drafter'] || '') === drafter);
+    if (type) results = results.filter(item => (item['Project Type'] || '') === type);
+
+    currentData = sortData(results, sortSelect.value);
+    renderResults(currentData);
+    filterCount.innerHTML = `Showing <strong>${currentData.length}</strong> of <strong>${allData.length}</strong>`;
+  }
+
+  // ─── SORT ──────────────────────────────────────────────────────
+  function sortData(data, sortBy) {
+    const sorted = [...data];
+    switch (sortBy) {
+      case 'date-desc':
+        sorted.sort((a, b) => {
+          const dateA = new Date(a['Date'] || a['DATE'] || 0);
+          const dateB = new Date(b['Date'] || b['DATE'] || 0);
+          return dateB - dateA;
+        });
+        sortIndicator.innerHTML = '<i class="fas fa-arrow-down"></i> Latest';
+        break;
+      case 'date-asc':
+        sorted.sort((a, b) => {
+          const dateA = new Date(a['Date'] || a['DATE'] || 0);
+          const dateB = new Date(b['Date'] || b['DATE'] || 0);
+          return dateA - dateB;
+        });
+        sortIndicator.innerHTML = '<i class="fas fa-arrow-up"></i> Oldest';
+        break;
+      default:
+        sorted.sort((a, b) => {
+          const dateA = new Date(a['Date'] || a['DATE'] || 0);
+          const dateB = new Date(b['Date'] || b['DATE'] || 0);
+          return dateB - dateA;
+        });
+        sortIndicator.innerHTML = '<i class="fas fa-arrow-down"></i> Latest';
+    }
+    return sorted;
+  }
+
+  // ─── RENDER RESULTS ────────────────────────────────────────────
+  function renderResults(data) {
+    const now = new Date();
+    timestampText.textContent = now.toLocaleString('en-MY', {
+      day: '2-digit', month: 'short', year: 'numeric',
+      hour: '2-digit', minute: '2-digit'
+    });
+
+    resultsCount.innerHTML = `📋 Showing <strong>${data.length}</strong> of <strong>${allData.length}</strong>`;
+
+    if (data.length === 0) {
+      noResults.classList.add('show');
+      resultsContainer.innerHTML = '';
+      return;
+    }
+
+    noResults.classList.remove('show');
+    loadingState.classList.remove('show');
+
+    let html = '';
+    data.forEach((item, index) => {
+      const lotNumber = item['Lot Number'] || item['LOT NUM'] || item['LOT'] || item['lot'] || 'N/A';
+      const jobDesc = item['Job Description'] || item['JOB DESCRIPTION'] || item['Description'] || item['DESCRIPTION'] || 'N/A';
+      const fileSiri = item['File Siri Number'] || item['FILE SIRI'] || item['File No'] || item['FILE NO'] || 'N/A';
+      const division = item['Division'] || item['DIVISION'] || 'N/A';
+      const surveyor = item['Surveyor'] || item['SURVEYOR'] || 'N/A';
+      const drafter = item['Drafter'] || item['DRAFTER'] || item['Drafter Name'] || 'N/A';
+      const status = item['Status'] || item['STATUS'] || 'N/A';
+      
+      const lastUpdate = getLastUpdate(item);
+      
+      const statusClass = getStatusClass(status);
+      const freshnessClass = getFreshnessClass(lastUpdate);
+      const displayDate = lastUpdate || 'N/A';
+
+      html += `
+                <div class="result-item" data-index="${index}">
+                    <div class="result-item-left">
+                        <span class="lot-number">${lotNumber}</span>
+                        <span class="job-description">${jobDesc}</span>
+                        <span class="file-siri"><i class="fas fa-folder"></i> ${fileSiri}</span>
+                        <div class="result-meta">
+                            <span><i class="fas fa-map-marker-alt"></i> ${division}</span>
+                            <span><i class="fas fa-user"></i> ${surveyor}</span>
+                            <span><i class="fas fa-laptop"></i> ${drafter}</span>
+                        </div>
+                    </div>
+                    <div class="result-item-right">
+                        <span class="status-badge ${statusClass}">
+                            <span class="status-dot-sm"></span> ${status}
+                        </span>
+                        <span class="freshness">
+                            <span class="freshness-dot ${freshnessClass}"></span> 
+                            <span class="last-updated-text">${displayDate}</span>
+                        </span>
+                        <button class="action-link detail-trigger" data-index="${index}">
+                            <i class="fas fa-eye"></i> View
+                        </button>
+                    </div>
+                </div>
+            `;
+    });
+
+    resultsContainer.innerHTML = html;
+
+    document.querySelectorAll('.detail-trigger').forEach(btn => {
+      btn.addEventListener('click', function(e) {
+        e.stopPropagation();
+        const idx = parseInt(this.dataset.index);
+        const dataItem = data[idx];
+        if (dataItem) openDetail(dataItem);
+      });
+    });
+
+    document.querySelectorAll('.result-item').forEach(item => {
+      item.addEventListener('click', function(e) {
+        if (e.target.closest('.detail-trigger') || e.target.closest('.action-link')) return;
+        const idx = parseInt(this.dataset.index);
+        const dataItem = data[idx];
+        if (dataItem) openDetail(dataItem);
+      });
+    });
+    
+    if (debugVisible) updateDebugPanel();
+  }
+
+  // ─── DETAIL VIEW ──────────────────────────────────────────────
+  function openDetail(item) {
+    const status = item['Status'] || item['STATUS'] || 'N/A';
+    const statusClass = getStatusClass(status);
+    
+    const lotNumber = item['Lot Number'] || item['LOT NUM'] || item['LOT'] || 'N/A';
+    const jobDesc = item['Job Description'] || item['JOB DESCRIPTION'] || 'N/A';
+    const fileSiri = item['File Siri Number'] || item['FILE SIRI'] || 'N/A';
+    const siteAddress = item['Site Address'] || item['SITE ADRESS'] || item['SITE ADDRESS'] || 'N/A';
+    const projectType = item['Project Type'] || item['PROJECT TYPE'] || 'N/A';
+    const client = item['Client'] || item['CLIENT'] || 'N/A';
+    const surveyor = item['Surveyor'] || item['SURVEYOR'] || 'N/A';
+    const drafter = item['Drafter'] || item['DRAFTER'] || 'N/A';
+    const date = item['Date'] || item['DATE'] || '';
+    
+    const lastUpdate = getLastUpdate(item);
+    
+    const remarks = item['Remarks'] || item['REMARKS'] || item['Remark'] || '';
+    const attachment = item['Attachment Link'] || item['ATTACHMENT LINK'] || item['Link'] || '';
+
+    detailContent.innerHTML = `
+            <div class="detail-header">
+                <div class="detail-header-left">
+                    <div class="detail-lot"># ${lotNumber}</div>
+                    <div class="detail-title">${jobDesc}</div>
+                    <div class="detail-file-siri"><i class="fas fa-folder"></i> ${fileSiri}</div>
+                    <div class="detail-status">
+                        <span class="status-badge ${statusClass}" style="font-size:0.65rem; padding:2px 14px;">
+                            <span class="status-dot-sm"></span> ${status}
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="detail-body">
+                <div class="detail-field">
+                    <span class="label"><i class="fas fa-map-marker-alt"></i> Site Address</span>
+                    <span class="value">${siteAddress}</span>
+                </div>
+                <div class="detail-field">
+                    <span class="label"><i class="fas fa-project-diagram"></i> Project Type</span>
+                    <span class="value">${projectType}</span>
+                </div>
+                <div class="detail-field">
+                    <span class="label"><i class="fas fa-user-tie"></i> Client</span>
+                    <span class="value">${client}</span>
+                </div>
+                <div class="detail-field">
+                    <span class="label"><i class="fas fa-user"></i> Surveyor</span>
+                    <span class="value">${surveyor}</span>
+                </div>
+                <div class="detail-field">
+                    <span class="label"><i class="fas fa-laptop"></i> Drafter</span>
+                    <span class="value">${drafter}</span>
+                </div>
+                <div class="detail-field">
+                    <span class="label"><i class="fas fa-calendar-alt"></i> Date</span>
+                    <span class="value">${formatDate(date)}</span>
+                </div>
+                <div class="detail-field">
+                    <span class="label"><i class="fas fa-clock"></i> Last Updated</span>
+                    <span class="value" style="font-weight:600;color:var(--primary);">${lastUpdate || 'N/A'}</span>
+                </div>
+                <div class="detail-field full-width">
+                    <span class="label"><i class="fas fa-sticky-note"></i> Remarks</span>
+                    <span class="value remarks">${remarks || 'No remarks'}</span>
+                </div>
+            </div>
+
+            <div class="detail-attachment">
+                <a href="${attachment || '#'}" class="action-link" target="_blank" style="font-size:0.8rem; padding:6px 20px;">
+                    <i class="fas fa-paperclip"></i> View Attachment
+                </a>
+            </div>
+        `;
+
+    detailOverlay.classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeDetail() {
+    detailOverlay.classList.remove('active');
+    document.body.style.overflow = '';
+  }
+
+  detailClose.addEventListener('click', closeDetail);
+  detailOverlay.addEventListener('click', function(e) {
+    if (e.target === this) closeDetail();
+  });
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') closeDetail();
+  });
+
+  // ─── EVENTS ────────────────────────────────────────────────────
+  searchBtn.addEventListener('click', performSearch);
+  searchInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') performSearch(); });
+  applyFiltersBtn.addEventListener('click', performSearch);
+  sortSelect.addEventListener('change', performSearch);
+
+  resetFiltersBtn.addEventListener('click', () => {
+    filterYear.value = '';
+    filterMonth.value = '';
+    filterDivision.value = '';
+    filterSurveyor.value = '';
+    filterDrafter.value = '';
+    filterType.value = '';
+    searchInput.value = '';
+    sortSelect.value = 'date-desc';
+    performSearch();
+    showToast('Filters reset', 'info');
+  });
+
+  refreshBtn.addEventListener('click', () => {
+    showToast('🔄 Refreshing data...', 'info');
+    fetchDataWithFallback();
+  });
+
+  // ─── INIT ──────────────────────────────────────────────────────
+  function init() {
+    populateYearFilter();
+    console.log('🏗️ Survey Portal Ready');
+    console.log('📊 Data sources configured:', DATA_SOURCES.length);
+    console.log('📌 Dedicated Login Log Sheet URL:', LOGIN_LOG_SHEET_URL);
+    console.log('📌 Master Data Sheet URL:', MASTER_DATA_URL);
+    console.log('');
+    console.log('📋 Login Log Configuration (Columns A-E):');
+    console.log('   Column A: Timestamp (auto)');
+    console.log('   Column B: Name (manual input)');
+    console.log('   Column C: IP Address (auto)');
+    console.log('   Column D: User Agent (auto)');
+    console.log('   Column E: Success (auto - Yes/No)');
+    console.log('');
+    console.log('✅ Using DEDICATED LOGIN LOG SHEET');
+    console.log('📝 Check your Login Log Google Sheet after login:');
+    console.log('   - Data will appear in your dedicated Login Log sheet');
+    console.log('   - Master data sheet remains separate');
+  }
+
+  document.addEventListener('DOMContentLoaded', init);
+</script>
+</body>
+</html>
